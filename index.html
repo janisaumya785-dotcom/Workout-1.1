@@ -1,0 +1,3148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>49-Day Fat-Burn Pro — Private Offline Workout App</title>
+  <meta name="theme-color" content="#0a0e17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="49-Day Fit" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0e17'/%3E%3Crect x='8' y='8' width='48' height='48' rx='12' fill='%2310b981'/%3E%3Crect x='13' y='13' width='38' height='38' rx='9' fill='%230a0e17'/%3E%3Crect x='22' y='30' width='20' height='4' rx='2' fill='%2338bdf8'/%3E%3Crect x='18' y='22' width='5' height='20' rx='2.5' fill='%2310b981'/%3E%3Crect x='41' y='22' width='5' height='20' rx='2.5' fill='%2310b981'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --bg-elevated: #111827;
+      --bg-card: #151e2e;
+      --bg-card-hover: #1b263b;
+      --bg-subtle: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.42);
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-subtle: #eef2f7;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.11);
+      --accent-border: rgba(5, 150, 105, 0.38);
+      --accent-hover: #047857;
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.11);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Header & Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .offline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 18px 64px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Summary Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-card) 84%, #10b981) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-green { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent); }
+    .pill-neutral { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.16s ease;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: color-mix(in srgb, var(--rose) 35%, transparent);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--rose);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 120px;
+    }
+
+    .ring-svg {
+      width: 104px;
+      height: 104px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--bg-subtle);
+      stroke-width: 9;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 9;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .ring-pct {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .ring-lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Quick Strip (Rest Timer + Day Selector) */
+    .quick-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .rest-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rest-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rest-readout {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--blue);
+      min-width: 52px;
+      text-align: center;
+    }
+
+    /* Exercise Cards */
+    .exercise-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .ex-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+
+    .ex-card.done {
+      border-color: var(--accent-border);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, var(--bg-card)), var(--bg-card));
+    }
+
+    .ex-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .ex-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .master-check {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.18s ease;
+      color: transparent;
+    }
+
+    .master-check:hover {
+      border-color: var(--accent);
+    }
+
+    .master-check.checked {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .ex-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ex-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .ex-card.done .ex-name {
+      color: var(--accent);
+    }
+
+    .ex-target {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .ex-meta {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Set Pills */
+    .sets-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-left: 44px;
+    }
+
+    .set-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+
+    .set-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .set-pill.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .set-tick {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      line-height: 1;
+      color: transparent;
+    }
+
+    .set-pill.checked .set-tick {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Plank Live Timer Box */
+    .plank-timer-box {
+      margin-top: 14px;
+      margin-left: 44px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .plank-time-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.02em;
+    }
+
+    .plank-timer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Expandable Inline How-To Panel */
+    .howto-drawer {
+      display: none;
+      margin-top: 14px;
+      margin-left: 44px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .howto-drawer.open {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .svg-diagram-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .howto-steps {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .howto-steps li {
+      display: flex;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .howto-tips {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .tip-box {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .tip-box strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Section Divider Titles */
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 22px 0 12px;
+    }
+
+    .section-kicker h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* HIIT Fat-Burn Module */
+    .hiit-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-card) 86%, #f43f5e) 100%);
+      border: 1px solid color-mix(in srgb, var(--rose) 35%, var(--border));
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .hiit-card.recovery {
+      background: linear-gradient(135deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-card) 88%, #38bdf8) 100%);
+      border-color: color-mix(in srgb, var(--blue) 35%, var(--border));
+    }
+
+    .hiit-card.done {
+      border-color: var(--accent-border);
+    }
+
+    .hiit-timer-panel {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hiit-phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .phase-work { background: var(--rose-soft); color: var(--rose); border: 1px solid color-mix(in srgb, var(--rose) 40%, transparent); }
+    .phase-rest { background: var(--blue-soft); color: var(--blue); border: 1px solid color-mix(in srgb, var(--blue) 40%, transparent); }
+    .phase-ready { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+
+    .hiit-clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 4px 0;
+    }
+
+    .hiit-moves-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .hiit-move-chip {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .hiit-move-chip.active-move {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .hiit-move-chip strong {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    .hiit-move-chip span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Fat-Burn Habits Grid */
+    .habits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .habit-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .habit-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .habit-btn.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .habit-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+    }
+
+    .habit-btn.checked .habit-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .habit-text strong {
+      display: block;
+      font-size: 0.84rem;
+    }
+
+    .habit-text span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      .hiit-timer-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Daily Notes */
+    .notes-card {
+      margin-top: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .notes-card label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .notes-input {
+      width: 100%;
+      min-height: 74px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .notes-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    /* 49-Day Calendar Grid */
+    .cal-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+    }
+
+    .week-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .week-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .day-tile {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: left;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .day-tile:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .day-tile.selected {
+      outline: 2px solid var(--blue);
+      outline-offset: 1px;
+    }
+
+    .day-tile.complete {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .day-tile.partial {
+      background: var(--amber-soft);
+      border-color: color-mix(in srgb, var(--amber) 45%, transparent);
+    }
+
+    .day-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .day-tile-date {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .day-tile-progress {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .day-tile.complete .day-tile-progress {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .day-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .day-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+    }
+
+    /* How-To Guide Full Tab */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .guide-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .warmup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card h2, .card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    /* Analytics & Weekly Blueprint */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-val {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .analytics-two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .chart-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .bp-day {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .bp-day h4 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bp-list {
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .bp-list li {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .bp-list strong {
+      color: var(--text);
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .ring-wrap {
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+      .analytics-two-col {
+        grid-template-columns: 1fr;
+      }
+      .week-grid {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      }
+      .howto-drawer.open {
+        grid-template-columns: 1fr;
+        margin-left: 0;
+      }
+      .howto-tips {
+        grid-template-columns: 1fr;
+      }
+      .sets-row, .plank-timer-box {
+        padding-left: 0;
+        margin-left: 0;
+      }
+    }
+
+    .install-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .install-pill-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .bottom-nav {
+      display: none;
+    }
+
+    .install-step-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .install-step-list li {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .install-step-list strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner {
+        padding: 10px 12px;
+      }
+      .nav-tabs {
+        display: none;
+      }
+      .container {
+        padding-bottom: 88px;
+      }
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: color-mix(in srgb, var(--bg-elevated) 95%, transparent);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+        gap: 4px;
+      }
+      .bottom-nav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 4px;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+      .bottom-nav-btn.active {
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .install-pill-btn span {
+        display: none;
+      }
+      .toast {
+        bottom: 78px;
+        right: 12px;
+        left: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M8 5v14M16 5v14"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>49-Day Fat-Burn Pro</h1>
+          <span><i class="offline-dot"></i> Private Offline Tracker &bull; Dec 29 – Feb 15</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-tab active" data-tab="today" type="button">Daily Workout</button>
+        <button class="nav-tab" data-tab="calendar" type="button">49-Day Calendar</button>
+        <button class="nav-tab" data-tab="guide" type="button">How-To Guide</button>
+        <button class="nav-tab" data-tab="progress" type="button">Progress &amp; Plan</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="install-pill-btn" id="installAppBtn" type="button" title="Install as App on Phone or PC">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span>Install App</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle Light / Dark Theme" aria-label="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="backupBtn" type="button" title="Backup, Restore & Reset" aria-label="Backup and settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: DAILY WORKOUT -->
+    <section id="view-today" class="view-section active">
+      <div class="hero-card">
+        <div>
+          <div class="hero-badges">
+            <span class="pill pill-green" id="dayNumberPill">Day 1 of 49</span>
+            <span class="pill pill-blue" id="weekdayPill">Tuesday Routine</span>
+            <span class="pill pill-amber" id="streakPill">0 Day Streak</span>
+            <span class="pill pill-neutral" id="countdownPill">48 Days Left to Feb 15</span>
+          </div>
+          <h2 class="hero-title" id="selectedDateHeading">Tuesday, Dec 29, 2026</h2>
+          <p class="hero-sub" id="daySubtitle">Complete all 5 exercises below. Tap individual set pills as you finish each set, or tick the main checkbox.</p>
+          <div class="hero-nav">
+            <button class="btn" id="prevDayBtn" type="button">&larr; Previous Day</button>
+            <button class="btn" id="jumpTodayBtn" type="button">Today</button>
+            <button class="btn" id="nextDayBtn" type="button">Next Day &rarr;</button>
+            <button class="btn btn-primary" id="markAllDoneBtn" type="button">Tick All Complete</button>
+          </div>
+        </div>
+        <div class="ring-wrap">
+          <div class="ring-box">
+            <svg class="ring-svg" viewBox="0 0 100 100">
+              <circle class="ring-track" cx="50" cy="50" r="42"></circle>
+              <circle class="ring-fill" id="dailyRingFill" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-pct" id="dailyRingPct">0%</div>
+              <div class="ring-lbl" id="dailyRingCount">0 / 5 done</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rest Timer Bar -->
+      <div class="quick-bar">
+        <div class="rest-controls">
+          <span class="rest-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path>
+            </svg>
+            Rest Timer Between Sets:
+          </span>
+          <span class="rest-readout" id="restDisplay">00:45</span>
+          <button class="btn btn-sm" data-rest="30" type="button">30s</button>
+          <button class="btn btn-sm" data-rest="45" type="button">45s</button>
+          <button class="btn btn-sm" data-rest="60" type="button">60s</button>
+          <button class="btn btn-sm btn-primary" id="restToggleBtn" type="button">Start</button>
+          <button class="btn btn-sm" id="restResetBtn" type="button">Reset</button>
+        </div>
+        <button class="btn btn-sm" id="soundToggleBtn" type="button">Sound: ON</button>
+      </div>
+
+      <!-- 5-Day Intense Fat-Burn HIIT Module (Mon, Tue, Thu, Fri, Sat) -->
+      <div id="hiitSectionContainer"></div>
+
+      <!-- Daily 7-Day Challenge Baseline -->
+      <div class="section-kicker">
+        <h3>7-Day Fitness Challenge (Daily Strength Baseline)</h3>
+        <span class="pill pill-neutral">5 Core Bodyweight Movements</span>
+      </div>
+      <div class="exercise-list" id="exerciseList"></div>
+
+      <!-- Daily Fat-Loss Multiplier Habits -->
+      <div class="section-kicker">
+        <h3>Daily Fat-Burn Multiplier Checklist</h3>
+        <span class="pill pill-amber" id="habitsCountPill">0 / 4 habits</span>
+      </div>
+      <div class="habits-grid" id="habitsGrid"></div>
+
+      <!-- Daily Notes -->
+      <div class="notes-card">
+        <label for="dailyNotesInput">
+          <span>Daily Workout Log &amp; Notes</span>
+          <span style="font-weight:500;color:var(--text-muted);font-size:0.76rem;" id="notesSavedStatus">Saved locally</span>
+        </label>
+        <textarea id="dailyNotesInput" class="notes-input" placeholder="How did today's session feel? Note energy level, form improvements, or rest times..."></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 2: 49-DAY CALENDAR -->
+    <section id="view-calendar" class="view-section">
+      <div class="cal-header-row">
+        <div>
+          <h2 style="font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;">49-Day Challenge Roadmap</h2>
+          <p style="font-size:0.88rem;color:var(--text-muted);">Dec 29, 2026 to Feb 15, 2027 &mdash; click any day to open and track its workout.</p>
+        </div>
+        <div class="cal-legend">
+          <span class="legend-item"><i class="legend-swatch" style="background:var(--accent);"></i> Complete (5/5)</span>
+          <span class="legend-item"><i class="legend-swatch" style="background:var(--amber);"></i> In Progress</span>
+          <span class="legend-item"><i class="legend-swatch" style="background:var(--bg-subtle);border:1px solid var(--border-strong);"></i> Not Started</span>
+        </div>
+      </div>
+      <div id="calendarWeeksContainer"></div>
+    </section>
+
+    <!-- TAB 3: HOW-TO GUIDE -->
+    <section id="view-guide" class="view-section">
+      <div style="margin-bottom:16px;">
+        <h2 style="font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;">How to Do Every Exercise Properly</h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);">Master clean form, breathing rhythm, and safe modifications for all 5 daily movements.</p>
+      </div>
+
+      <div class="guide-grid" id="fullGuideGrid"></div>
+
+      <div style="margin:24px 0 12px;">
+        <h3 style="font-size:1.18rem;font-weight:800;letter-spacing:-0.015em;">Intense HIIT Fat-Burn Movements Guide</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);">Explosive full-body exercises used on your 5 weekly HIIT days (45s hard work / 15s rest).</p>
+      </div>
+      <div class="guide-grid" id="hiitGuideGrid"></div>
+
+      <div class="warmup-grid">
+        <div class="card">
+          <h3>3-Minute Pre-Workout Warm-Up</h3>
+          <ul class="howto-steps">
+            <li><span class="step-num">1</span><span><strong>Arm Circles &amp; Shoulder Rolls (45s):</strong> Large forward and backward circles to lubricate shoulder joints before push-ups and dips.</span></li>
+            <li><span class="step-num">2</span><span><strong>Torso Twists &amp; Cat-Cow (45s):</strong> Loosen the spine and wake up your core before sit-ups and planks.</span></li>
+            <li><span class="step-num">3</span><span><strong>High Knees / March in Place (45s):</strong> Gently raise your heart rate and warm up your legs.</span></li>
+            <li><span class="step-num">4</span><span><strong>Half Squats &amp; Wrist Stretches (45s):</strong> 10 slow shallow squats plus gentle wrist circles to protect wrists during push-ups and dips.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3-Minute Post-Workout Cool-Down</h3>
+          <ul class="howto-steps">
+            <li><span class="step-num">1</span><span><strong>Child's Pose (45s):</strong> Sit hips back onto heels and reach arms forward to decompress your lower back and shoulders.</span></li>
+            <li><span class="step-num">2</span><span><strong>Cobra / Abdominal Stretch (45s):</strong> Lie face down and press chest up gently to stretch abs after sit-ups and planks.</span></li>
+            <li><span class="step-num">3</span><span><strong>Standing Quad &amp; Hamstring Stretch (45s):</strong> Hold each leg 20 seconds to relieve tension from squats.</span></li>
+            <li><span class="step-num">4</span><span><strong>Doorway Chest &amp; Tricep Stretch (45s):</strong> Open up chest and stretch overhead triceps after push-ups and dips.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROGRESS & WEEKLY PLAN -->
+    <section id="view-progress" class="view-section">
+      <div style="margin-bottom:16px;">
+        <h2 style="font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;">Challenge Analytics &amp; Weekly Blueprint</h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);">Live totals calculated from your completed ticks across the 49-day timeline.</p>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="analytics-two-col">
+        <div class="card">
+          <h3>Weekly Completion Rate (Weeks 1–7)</h3>
+          <div class="chart-box" id="weeklyChartContainer"></div>
+        </div>
+        <div class="card">
+          <h3>Cumulative Exercise Volume Done</h3>
+          <div id="volumeBreakdownContainer"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <h3 style="margin-bottom:0;">7-Day Fitness Challenge Weekly Planner</h3>
+          <span class="pill pill-green">Weekly Volume: 215 Push-ups &bull; 245 Sit-ups &bull; 7m 45s Plank &bull; 245 Squats &bull; 245 Dips</span>
+        </div>
+        <div class="blueprint-grid" id="weeklyBlueprintGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Backup & Settings Modal -->
+  <div class="modal-backdrop" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal">
+      <h3 id="backupModalTitle">Private Local Data &amp; Backup</h3>
+      <p>All workout progress is stored privately in this browser's local storage with zero internet connection. Export a backup file anytime to keep a copy or transfer to another device.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="exportDataBtn" type="button">Export Progress Backup (.json)</button>
+        <button class="btn" id="importDataBtn" type="button">Import Progress Backup (.json)</button>
+        <input type="file" id="importFileInput" accept="application/json,.json" style="display:none;" />
+        <button class="btn btn-danger" id="askResetBtn" type="button">Reset All Progress</button>
+        <div id="confirmResetBox" style="display:none;padding:12px;border-radius:10px;background:var(--rose-soft);border:1px solid var(--rose);">
+          <p style="color:var(--text);margin-bottom:10px;font-size:0.83rem;"><strong>Are you sure?</strong> This clears all checked sets, completed days, and notes.</p>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-sm btn-danger" id="confirmResetBtn" type="button">Yes, Wipe All</button>
+            <button class="btn btn-sm" id="cancelResetBtn" type="button">Cancel</button>
+          </div>
+        </div>
+        <button class="btn" id="closeModalBtn" type="button" style="margin-top:4px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile App Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bottom-nav-btn active" data-tab="today" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      <span>Today</span>
+    </button>
+    <button class="bottom-nav-btn" data-tab="calendar" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>49 Days</span>
+    </button>
+    <button class="bottom-nav-btn" data-tab="guide" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      <span>How-To</span>
+    </button>
+    <button class="bottom-nav-btn" data-tab="progress" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      <span>Progress</span>
+    </button>
+  </nav>
+
+  <!-- Install App Modal -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal">
+      <h3 id="installModalTitle">Install 49-Day Fit as an App</h3>
+      <p id="installModalDesc">Install this workout tracker on your phone or computer home screen so it opens full-screen like a native app and works 100% offline.</p>
+      <div id="nativeInstallRow" style="display:none;margin-bottom:14px;">
+        <button class="btn btn-primary" id="triggerNativeInstallBtn" type="button" style="width:100%;">Install App Now (1-Tap)</button>
+      </div>
+      <ul class="install-step-list">
+        <li><strong>Android (100% Free via GitHub Pages or Local):</strong> Upload the unzipped PWA folder to a free GitHub Pages repo (zero credits needed), open your link in Chrome, and tap <em>"Install App"</em>—or open <code>index.html</code> directly offline in Chrome.</li>
+        <li><strong>iPhone / iPad (Safari):</strong> Tap the <em>Share</em> icon at the bottom, then scroll down and tap <em>"Add to Home Screen"</em>.</li>
+        <li><strong>Windows / Mac (Chrome or Edge):</strong> Click the <em>Install</em> icon in the right side of the address bar (or Menu &rarr; Save and Share &rarr; Install).</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn" id="closeInstallModalBtn" type="button">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'fitness_challenge_49_v1';
+      const START_DATE_STR = '2026-12-29';
+      const END_DATE_STR = '2027-02-15';
+
+      // Exact 7-Day Fitness Challenge Plan (0=Sun, 1=Mon, ... 6=Sat)
+      const WEEKLY_PLAN = {
+        1: { // Monday
+          dayName: 'Monday',
+          focus: 'Foundation & Form',
+          exercises: {
+            pushups: { total: 15, sets: [5, 5, 5] },
+            situps:  { total: 20, sets: [10, 10] },
+            plank:   { total: 30, sets: [30] },
+            squats:  { total: 20, sets: [10, 10] },
+            dips:    { total: 20, sets: [10, 10] }
+          }
+        },
+        2: { // Tuesday
+          dayName: 'Tuesday',
+          focus: 'Steady Build',
+          exercises: {
+            pushups: { total: 20, sets: [10, 10] },
+            situps:  { total: 25, sets: [13, 12] },
+            plank:   { total: 40, sets: [40] },
+            squats:  { total: 25, sets: [13, 12] },
+            dips:    { total: 25, sets: [13, 12] }
+          }
+        },
+        3: { // Wednesday
+          dayName: 'Wednesday',
+          focus: 'Mid-Week Momentum',
+          exercises: {
+            pushups: { total: 25, sets: [10, 10, 5] },
+            situps:  { total: 30, sets: [10, 10, 10] },
+            plank:   { total: 50, sets: [25, 25] },
+            squats:  { total: 30, sets: [10, 10, 10] },
+            dips:    { total: 30, sets: [10, 10, 10] }
+          }
+        },
+        4: { // Thursday
+          dayName: 'Thursday',
+          focus: 'Strength Climb',
+          exercises: {
+            pushups: { total: 30, sets: [10, 10, 10] },
+            situps:  { total: 35, sets: [15, 10, 10] },
+            plank:   { total: 60, sets: [30, 30] },
+            squats:  { total: 35, sets: [15, 10, 10] },
+            dips:    { total: 35, sets: [15, 10, 10] }
+          }
+        },
+        5: { // Friday
+          dayName: 'Friday',
+          focus: 'Endurance Push',
+          exercises: {
+            pushups: { total: 35, sets: [15, 10, 10] },
+            situps:  { total: 40, sets: [15, 15, 10] },
+            plank:   { total: 75, sets: [40, 35] },
+            squats:  { total: 40, sets: [15, 15, 10] },
+            dips:    { total: 40, sets: [15, 15, 10] }
+          }
+        },
+        6: { // Saturday
+          dayName: 'Saturday',
+          focus: 'High Volume',
+          exercises: {
+            pushups: { total: 40, sets: [10, 10, 10, 10] },
+            situps:  { total: 45, sets: [15, 15, 15] },
+            plank:   { total: 90, sets: [45, 45] },
+            squats:  { total: 45, sets: [15, 15, 15] },
+            dips:    { total: 45, sets: [15, 15, 15] }
+          }
+        },
+        0: { // Sunday
+          dayName: 'Sunday',
+          focus: 'Peak Challenge Day',
+          exercises: {
+            pushups: { total: 50, sets: [15, 15, 10, 10] },
+            situps:  { total: 50, sets: [20, 15, 15] },
+            plank:   { total: 120, sets: [60, 60] },
+            squats:  { total: 50, sets: [20, 15, 15] },
+            dips:    { total: 50, sets: [20, 15, 15] }
+          }
+        }
+      };
+
+      const EXERCISE_META = [
+        {
+          id: 'pushups',
+          name: 'Push-Ups',
+          unit: 'reps',
+          muscles: 'Chest, Shoulders, Triceps & Core',
+          breathing: 'Inhale as you lower your chest; exhale forcefully as you press back up.',
+          mistake: 'Avoid letting hips sag or flaring elbows out to 90°. Keep elbows at a ~45° angle from your ribs.',
+          modification: 'Beginner: Drop knees to the floor or place hands on an elevated sturdy surface.',
+          steps: [
+            'Place hands slightly wider than shoulder-width directly under your shoulders, fingers spread.',
+            'Extend legs back into a rigid straight line from head to heels; squeeze glutes and brace your core.',
+            'Lower your chest slowly toward the floor until elbows bend to ~90°.',
+            'Press through your palms to return smoothly to full arm extension without locking elbows hard.'
+          ],
+          svg: `<svg width="136" height="84" viewBox="0 0 136 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="68" x2="124" y2="68" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="102" cy="30" r="7" fill="#10b981"/>
+            <line x1="96" y1="36" x2="54" y2="48" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="54" y1="48" x2="22" y2="64" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="92" y1="38" x2="96" y2="66" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M74 22 L74 34 M70 30 L74 34 L78 30" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`
+        },
+        {
+          id: 'situps',
+          name: 'Sit-Ups',
+          unit: 'reps',
+          muscles: 'Rectus Abdominis & Hip Flexors',
+          breathing: 'Exhale as you curl your torso up; inhale steadily as you lower back down.',
+          mistake: 'Do not yank your neck forward with your hands. Keep chin slightly tucked and lead with your chest.',
+          modification: 'Beginner: Anchor your feet under a heavy couch or do half-crunches until core strength builds.',
+          steps: [
+            'Lie flat on your back with knees bent at ~90° and feet flat on the floor hip-width apart.',
+            'Cross arms over your chest or place fingertips lightly behind your ears.',
+            'Engage your abs and curl your upper body up smoothly toward your thighs.',
+            'Lower your torso back to the mat under control—do not drop abruptly.'
+          ],
+          svg: `<svg width="136" height="84" viewBox="0 0 136 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="68" x2="124" y2="68" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="52" cy="24" r="7" fill="#10b981"/>
+            <line x1="54" y1="31" x2="66" y2="62" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="66" y1="62" x2="92" y2="42" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="92" y1="42" x2="108" y2="66" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="56" y1="38" x2="74" y2="34" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+            <path d="M36 44 Q38 28 46 24" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: 'plank',
+          name: 'Plank',
+          unit: 'sec',
+          muscles: 'Deep Core, Lower Back & Shoulders',
+          breathing: 'Take slow, steady belly breaths throughout—never hold your breath.',
+          mistake: 'Avoid raising hips too high (tent) or letting lower back collapse. Keep a flat tabletop back.',
+          modification: 'Break long planks (1m+) into the recommended sets above with 30s rest, or hold straight through if strong.',
+          steps: [
+            'Rest on your forearms with elbows directly underneath your shoulders and forearms parallel.',
+            'Step feet back hip-width apart and lift knees off the floor.',
+            'Tuck your tailbone slightly, squeeze glutes, and pull belly button toward your spine.',
+            'Look down between your hands to keep your neck neutral and hold until the timer chimes.'
+          ],
+          svg: `<svg width="136" height="84" viewBox="0 0 136 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="68" x2="124" y2="68" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="104" cy="40" r="7" fill="#10b981"/>
+            <line x1="96" y1="44" x2="54" y2="48" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="54" y1="48" x2="20" y2="64" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <polyline points="94,46 92,65 108,65" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="28" y1="36" x2="94" y2="36" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 3"/>
+          </svg>`
+        },
+        {
+          id: 'squats',
+          name: 'Bodyweight Squats',
+          unit: 'reps',
+          muscles: 'Quads, Glutes & Hamstrings',
+          breathing: 'Inhale as you sit back and down; exhale as you drive through your heels to stand.',
+          mistake: 'Keep knees tracking in line with toes—do not let knees cave inward or heels lift off the floor.',
+          modification: 'Beginner: Squat down to tap a chair behind you, then stand back up cleanly.',
+          steps: [
+            'Stand with feet shoulder-width apart, toes pointed slightly outward (10–15°).',
+            'Keep your chest tall and extend arms straight forward for balance.',
+            'Push your hips back and bend your knees as if sitting into a chair until thighs are parallel to the floor.',
+            'Drive through your whole foot (especially heels) to stand tall and squeeze glutes at the top.'
+          ],
+          svg: `<svg width="136" height="84" viewBox="0 0 136 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="68" x2="124" y2="68" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="64" cy="20" r="7" fill="#10b981"/>
+            <line x1="62" y1="27" x2="50" y2="48" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="50" y1="48" x2="78" y2="48" stroke="#94a3b8" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="78" y1="48" x2="72" y2="66" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="60" y1="32" x2="92" y2="30" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+            <path d="M34 32 L34 52 M30 48 L34 52 L38 48" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`
+        },
+        {
+          id: 'dips',
+          name: 'Tricep Dips',
+          unit: 'reps',
+          muscles: 'Triceps, Front Shoulders & Lower Chest',
+          breathing: 'Inhale as you lower your hips; exhale as you straighten your arms to push up.',
+          mistake: 'Keep your back close to the bench/chair and shoulders pressed down—do not shrug shoulders up toward your ears.',
+          modification: 'Beginner: Keep knees bent at 90° with feet flat. Harder: Extend legs completely straight out.',
+          steps: [
+            'Sit on the edge of a sturdy chair, bed, or bench and grip the edge beside your hips, fingers pointing forward.',
+            'Slide your hips slightly off the edge while keeping your torso close to the bench.',
+            'Bend elbows straight backward to lower your body until upper arms are roughly parallel to the floor.',
+            'Press firmly through your palms to lift back up to the starting position.'
+          ],
+          svg: `<svg width="136" height="84" viewBox="0 0 136 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="68" x2="124" y2="68" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+            <rect x="18" y="42" width="26" height="26" rx="3" fill="rgba(148,163,184,0.25)" stroke="#64748b" stroke-width="1.5"/>
+            <circle cx="64" cy="24" r="7" fill="#10b981"/>
+            <line x1="62" y1="31" x2="60" y2="54" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+            <polyline points="60,34 46,46 42,42" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="60" y1="54" x2="94" y2="54" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="94" y1="54" x2="104" y2="66" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+          </svg>`
+        }
+      ];
+
+      // 5-Day High-Intensity Fat-Burn HIIT Protocol (Mon, Tue, Thu, Fri, Sat) + 2 Active Recovery Days (Wed, Sun)
+      const HIIT_SCHEDULE = {
+        1: {
+          isHiit: true,
+          title: 'Full-Body Fat Torch HIIT',
+          badge: 'HIIT Day 1/5 • High Intensity',
+          rounds: 4, workSec: 45, restSec: 15,
+          estBurn: '240–320 kcal',
+          moves: [
+            { name: 'Full Burpees', cue: 'Chest to floor, jump up explosively (or step-back fast)' },
+            { name: 'Jump Squats', cue: 'Deep squat, explode upward, land softly on balls of feet' },
+            { name: 'Mountain Climbers', cue: 'High plank sprint, drive knees fast toward chest' },
+            { name: 'Fast Strict Push-Ups', cue: 'Full depth, brisk tempo, keep core locked tight' },
+            { name: 'High Knees Sprint', cue: 'Drive knees above waist, pump arms rapidly' }
+          ]
+        },
+        2: {
+          isHiit: true,
+          title: 'Thigh, Glute & Leg Shred HIIT',
+          badge: 'HIIT Day 2/5 • Lower Body Burn',
+          rounds: 4, workSec: 45, restSec: 15,
+          estBurn: '230–310 kcal',
+          moves: [
+            { name: 'Alternating Jump Lunges', cue: 'Switch legs mid-air (or fast reverse lunges)' },
+            { name: 'Sumo Squat Pulses', cue: 'Wide stance, stay low and pulse continuously' },
+            { name: 'Skater Jumps', cue: 'Explosive side-to-side leaps, touch opposite hand down' },
+            { name: 'Fast Squat Thrusts', cue: 'Jump feet back to plank and snap forward rapidly' },
+            { name: 'Speed Squats', cue: 'Continuous bodyweight squats at max clean pace' }
+          ]
+        },
+        3: {
+          isHiit: false,
+          title: 'Active Recovery & Fat-Oxidation Walk',
+          badge: 'Recovery Day • Joint Reset',
+          rounds: 1, workSec: 0, restSec: 0,
+          estBurn: '250–350 kcal',
+          summary: 'No brutal jumping today so your joints recover and cortisol stays low. Complete your Wednesday 7-Day Challenge below + 50–60 minutes of brisk walking (10,000 steps) and stretching.'
+        },
+        4: {
+          isHiit: true,
+          title: 'Belly & Core Metabolic HIIT',
+          badge: 'HIIT Day 3/5 • Core & Cardio',
+          rounds: 4, workSec: 45, restSec: 15,
+          estBurn: '220–290 kcal',
+          moves: [
+            { name: 'Plank Jacks', cue: 'Forearm or high plank, jump feet wide and together fast' },
+            { name: 'Cross-Body Mountain Climbers', cue: 'Drive right knee to left elbow, alternate briskly' },
+            { name: 'Fast Bicycle Crunches', cue: 'Rotate shoulders fully, extend opposite leg straight' },
+            { name: 'Flutter Kicks', cue: 'Lower back glued to floor, rapid small scissor kicks' },
+            { name: 'Burpee to Plank Hold', cue: 'Drop to plank, jump up—no slow pauses' }
+          ]
+        },
+        5: {
+          isHiit: true,
+          title: 'Metabolic Conditioning Inferno',
+          badge: 'HIIT Day 4/5 • Max Sweat',
+          rounds: 4, workSec: 45, restSec: 15,
+          estBurn: '250–330 kcal',
+          moves: [
+            { name: 'Full Burpees', cue: 'Steady relentless pace—focus on zero stopping' },
+            { name: 'Commando Planks', cue: 'Alternate forearm plank to high plank rapidly' },
+            { name: 'Squat to Knee Drive', cue: 'Deep squat, stand and drive alternating knee high' },
+            { name: 'Star Jumps / Fast Jacks', cue: 'Explosive jump out wide, land soft and repeat' },
+            { name: 'Plank Shoulder Taps', cue: 'Keep hips frozen still while tapping opposite shoulder' }
+          ]
+        },
+        6: {
+          isHiit: true,
+          title: 'Peak Full-Body Fat Shredder',
+          badge: 'HIIT Day 5/5 • 5-Round Finisher',
+          rounds: 5, workSec: 45, restSec: 15,
+          estBurn: '300–400 kcal',
+          moves: [
+            { name: 'Full Burpees', cue: 'All-out full-body power' },
+            { name: 'Jump Squats', cue: 'Explosive leg drive every rep' },
+            { name: 'Mountain Climbers', cue: 'Sprint pace for full 45 seconds' },
+            { name: 'Alternating Jump Lunges', cue: 'Keep chest tall, burn through the thighs' },
+            { name: 'High Knees Finisher', cue: 'Empty the tank for the final 45 seconds' }
+          ]
+        },
+        0: {
+          isHiit: false,
+          title: 'Peak Strength Sunday + Long Brisk Walk',
+          badge: 'Active Recovery • High-Volume Strength',
+          rounds: 1, workSec: 0, restSec: 0,
+          estBurn: '280–380 kcal',
+          summary: 'Sunday is your heaviest 7-Day Challenge day (50 Push-Ups, 50 Sit-Ups, 2-Min Plank, 50 Squats, 50 Dips). Pair it with a 60-minute brisk walk to maximize fat burn without burnout.'
+        }
+      };
+
+      const FAT_BURN_HABITS = [
+        { id: 'walk', title: '8,000–10,000 Steps / 50m Walk', sub: 'Burns 250–400 extra kcal daily' },
+        { id: 'deficit', title: 'Clean Calorie Deficit', sub: 'No sugary drinks, sodas, or fried snacks' },
+        { id: 'protein', title: 'High Protein Every Meal', sub: 'Protects muscle while burning fat' },
+        { id: 'sleep', title: '3L+ Water & 7–8h Sleep', sub: 'Controls cravings & belly cortisol' }
+      ];
+
+      const HIIT_GUIDE_META = [
+        {
+          name: 'Full Burpees',
+          target: 'Full Body • #1 Calorie Burner',
+          how: 'Drop into a squat, place hands down, jump feet back into a plank, lower chest to floor, press up, jump feet forward, and leap straight up with arms overhead.',
+          scale: 'Joint-friendly option: Step feet back and forward briskly instead of jumping.'
+        },
+        {
+          name: 'Jump Squats',
+          target: 'Thighs, Glutes & Calves',
+          how: 'Drop into a full squat with chest up, then explode vertically off the floor. Land softly through your toes into the next squat immediately.',
+          scale: 'Joint-friendly option: Fast bodyweight squats rising onto tiptoes at the top.'
+        },
+        {
+          name: 'Mountain Climbers',
+          target: 'Lower Abs, Shoulders & Cardio',
+          how: 'Hold a tight high plank with wrists under shoulders. Rapidly alternate driving each knee toward your chest without bouncing your hips up.',
+          scale: 'Keep hips flat in line with shoulders—speed only matters if your core stays braced.'
+        },
+        {
+          name: 'Alternating Jump Lunges',
+          target: 'Quads, Inner Thighs & Glutes',
+          how: 'Start in a lunge with both knees near 90°. Push off powerfully, switch legs mid-air, and land softly into the opposite lunge.',
+          scale: 'Joint-friendly option: Fast alternating reverse lunges with zero pause.'
+        },
+        {
+          name: 'Plank Jacks & Commando Planks',
+          target: 'Deep Core, Obliques & Arms',
+          how: 'In a plank, jump both feet wide and back together (Plank Jacks) or press up one arm at a time from forearms to hands (Commando Planks).',
+          scale: 'Squeeze glutes hard so your lower back never arches or sways side-to-side.'
+        },
+        {
+          name: 'Skater Jumps & High Knees',
+          target: 'Outer Thighs, Hips & Aerobic Burn',
+          how: 'For Skaters, leap laterally side-to-side landing on one leg while sweeping the other behind. For High Knees, sprint in place lifting knees to hip height.',
+          scale: 'Stay light on the balls of your feet and breathe rhythmically—never hold your breath.'
+        }
+      ];
+
+      // Build all 49 dates from 2026-12-29 to 2027-02-15 using UTC-safe date math
+      function parseDateStr(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(Date.UTC(y, m - 1, d));
+      }
+
+      function formatDateStr(dateObj) {
+        const y = dateObj.getUTCFullYear();
+        const m = String(dateObj.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getLocalTodayStr() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      const ALL_DATES = [];
+      (function generateTimeline() {
+        const cur = parseDateStr(START_DATE_STR);
+        const end = parseDateStr(END_DATE_STR);
+        let idx = 1;
+        while (cur <= end) {
+          const iso = formatDateStr(cur);
+          const dow = cur.getUTCDay();
+          const monthShort = cur.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+          const dayNum = cur.getUTCDate();
+          const fullLabel = cur.toLocaleDateString('en-US', {
+            weekday: 'long', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+          });
+          ALL_DATES.push({
+            index: idx,
+            week: Math.ceil(idx / 7),
+            iso,
+            dow,
+            shortDate: `${monthShort} ${dayNum}`,
+            fullLabel,
+            plan: WEEKLY_PLAN[dow]
+          });
+          cur.setUTCDate(cur.getUTCDate() + 1);
+          idx++;
+        }
+      })();
+
+      // State Management
+      let state = {
+        theme: 'dark',
+        sound: true,
+        logs: {} // { [iso]: { sets: { pushups: [bool,...], ... }, note: '' } }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.theme = parsed.theme === 'light' ? 'light' : 'dark';
+              state.sound = parsed.sound !== false;
+              state.logs = parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {};
+            }
+          }
+        } catch (e) {
+          // Storage unavailable in restricted environments; continue in-memory
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota / sandbox errors
+        }
+      }
+
+      function getDayLog(iso, dow) {
+        const planEx = WEEKLY_PLAN[dow].exercises;
+        if (!state.logs[iso]) {
+          state.logs[iso] = { sets: {}, note: '' };
+        }
+        const entry = state.logs[iso];
+        if (!entry.sets) entry.sets = {};
+        EXERCISE_META.forEach(ex => {
+          const expectedLen = planEx[ex.id].sets.length;
+          if (!Array.isArray(entry.sets[ex.id]) || entry.sets[ex.id].length !== expectedLen) {
+            entry.sets[ex.id] = new Array(expectedLen).fill(false);
+          }
+        });
+        const hiitInfo = HIIT_SCHEDULE[dow];
+        const hiitLen = hiitInfo.isHiit ? hiitInfo.rounds : 1;
+        if (!Array.isArray(entry.hiitRounds) || entry.hiitRounds.length !== hiitLen) {
+          entry.hiitRounds = new Array(hiitLen).fill(false);
+        }
+        if (!entry.habits || typeof entry.habits !== 'object') {
+          entry.habits = {};
+        }
+        FAT_BURN_HABITS.forEach(h => {
+          if (typeof entry.habits[h.id] !== 'boolean') entry.habits[h.id] = false;
+        });
+        if (typeof entry.note !== 'string') entry.note = '';
+        return entry;
+      }
+
+      function isHiitComplete(iso, dow) {
+        const entry = state.logs[iso];
+        const hiitInfo = HIIT_SCHEDULE[dow];
+        const len = hiitInfo.isHiit ? hiitInfo.rounds : 1;
+        return Boolean(entry && Array.isArray(entry.hiitRounds) && entry.hiitRounds.length === len && entry.hiitRounds.every(Boolean));
+      }
+
+      function isExerciseComplete(iso, dow, exId) {
+        const entry = state.logs[iso];
+        if (!entry || !entry.sets || !Array.isArray(entry.sets[exId])) return false;
+        const len = WEEKLY_PLAN[dow].exercises[exId].sets.length;
+        return entry.sets[exId].length === len && entry.sets[exId].every(Boolean);
+      }
+
+      function getDayCompletionCount(iso, dow) {
+        let count = 0;
+        EXERCISE_META.forEach(ex => {
+          if (isExerciseComplete(iso, dow, ex.id)) count++;
+        });
+        return count;
+      }
+
+      function formatDuration(sec) {
+        if (sec < 60) return `${sec} sec`;
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return s === 0 ? `${m} min` : `${m}m ${s}s`;
+      }
+
+      function formatClock(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      // Gentle offline Web Audio chime
+      let audioCtx = null;
+      function playChime() {
+        if (!state.sound) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          [587.33, 880].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.14);
+            gain.gain.setValueAtTime(0.001, now + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.14 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.14);
+            osc.stop(now + i * 0.14 + 0.3);
+          });
+        } catch (e) {
+          // Ignore audio errors
+        }
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      // Current selected day index (0..48)
+      let currentIdx = 0;
+      let openGuideId = null;
+
+      // Plank Timer State
+      let plankInterval = null;
+      let plankRemaining = 40;
+      let plankRunning = false;
+      let plankTargetSec = 40;
+
+      // Rest Timer State
+      let restInterval = null;
+      let restDefault = 45;
+      let restRemaining = 45;
+      let restRunning = false;
+
+      // Live Guided HIIT Interval Timer State
+      let hiitInterval = null;
+      let hiitRunning = false;
+      let hiitRoundIdx = 0; // 0-based
+      let hiitMoveIdx = 0;  // 0..4
+      let hiitPhase = 'ready'; // 'ready' | 'work' | 'rest' | 'done'
+      let hiitRemaining = 45;
+
+      function stopHiitTimer() {
+        if (hiitInterval) {
+          clearInterval(hiitInterval);
+          hiitInterval = null;
+        }
+        hiitRunning = false;
+      }
+
+      function resetHiitTimerForDay(dayObj) {
+        stopHiitTimer();
+        const info = HIIT_SCHEDULE[dayObj.dow];
+        hiitRoundIdx = 0;
+        hiitMoveIdx = 0;
+        hiitPhase = 'ready';
+        hiitRemaining = info.isHiit ? info.workSec : 0;
+      }
+
+      function stopPlankTimer() {
+        if (plankInterval) {
+          clearInterval(plankInterval);
+          plankInterval = null;
+        }
+        plankRunning = false;
+      }
+
+      function resetPlankForDay(dayObj) {
+        stopPlankTimer();
+        plankTargetSec = dayObj.plan.exercises.plank.total;
+        plankRemaining = plankTargetSec;
+      }
+
+      function computeStreaks() {
+        let best = 0;
+        let cur = 0;
+        let running = 0;
+        ALL_DATES.forEach(d => {
+          const done = getDayCompletionCount(d.iso, d.dow) === 5;
+          if (done) {
+            running++;
+            if (running > best) best = running;
+          } else {
+            running = 0;
+          }
+        });
+        // Current streak up to selected day or latest completed day
+        let idx = currentIdx;
+        while (idx >= 0 && getDayCompletionCount(ALL_DATES[idx].iso, ALL_DATES[idx].dow) === 5) {
+          cur++;
+          idx--;
+        }
+        return { current: cur, best };
+      }
+
+      // Render Daily View
+      function renderTodayView() {
+        const day = ALL_DATES[currentIdx];
+        const entry = getDayLog(day.iso, day.dow);
+        const doneCount = getDayCompletionCount(day.iso, day.dow);
+        const pct = Math.round((doneCount / 5) * 100);
+        const streaks = computeStreaks();
+        const daysLeft = ALL_DATES.length - day.index;
+
+        document.getElementById('dayNumberPill').textContent = `Day ${day.index} of ${ALL_DATES.length} (Week ${day.week})`;
+        document.getElementById('weekdayPill').textContent = `${day.plan.dayName} • ${day.plan.focus}`;
+        document.getElementById('streakPill').textContent = `${streaks.current} Day Streak`;
+        document.getElementById('countdownPill').textContent = daysLeft === 0 ? 'Final Day: Feb 15!' : `${daysLeft} Days to Feb 15`;
+        document.getElementById('selectedDateHeading').textContent = day.fullLabel;
+
+        document.getElementById('prevDayBtn').disabled = currentIdx === 0;
+        document.getElementById('nextDayBtn').disabled = currentIdx === ALL_DATES.length - 1;
+        document.getElementById('markAllDoneBtn').textContent = doneCount === 5 ? 'Clear Day Ticks' : 'Tick All Complete';
+
+        const circumference = 2 * Math.PI * 42;
+        const offset = circumference * (1 - doneCount / 5);
+        document.getElementById('dailyRingFill').style.strokeDashoffset = String(offset);
+        document.getElementById('dailyRingPct').textContent = `${pct}%`;
+        document.getElementById('dailyRingCount').textContent = `${doneCount} / 5 done`;
+
+        // Render HIIT Fat-Burn Section
+        const hiitContainer = document.getElementById('hiitSectionContainer');
+        const hiitInfo = HIIT_SCHEDULE[day.dow];
+        const hiitDone = entry.hiitRounds.every(Boolean);
+
+        if (hiitInfo.isHiit) {
+          const roundsHtml = entry.hiitRounds.map((checked, rIdx) => `
+            <button type="button" class="set-pill${checked ? ' checked' : ''}" data-hiit-action="toggle-round" data-round="${rIdx}">
+              <span class="set-tick">${checked ? '&#10003;' : ''}</span>
+              <span>Round ${rIdx + 1}</span>
+            </button>
+          `).join('');
+
+          const movesHtml = hiitInfo.moves.map((m, mIdx) => {
+            const isActive = (hiitPhase === 'work' || hiitPhase === 'rest') && hiitMoveIdx === mIdx;
+            return `<div class="hiit-move-chip${isActive ? ' active-move' : ''}">
+              <strong>${mIdx + 1}. ${m.name}</strong>
+              <span>${m.cue}</span>
+            </div>`;
+          }).join('');
+
+          const phaseClass = hiitPhase === 'work' ? 'phase-work' : (hiitPhase === 'rest' ? 'phase-rest' : 'phase-ready');
+          const phaseLabel = hiitPhase === 'work'
+            ? `WORK — Round ${hiitRoundIdx + 1}/${hiitInfo.rounds}`
+            : (hiitPhase === 'rest'
+                ? `REST — Next: ${hiitInfo.moves[(hiitMoveIdx + 1) % hiitInfo.moves.length].name}`
+                : (hiitPhase === 'done' ? 'SESSION COMPLETE!' : `READY — ${hiitInfo.rounds} Rounds × 5 Moves`));
+          const currentMoveName = hiitPhase === 'done'
+            ? 'All HIIT Rounds Finished!'
+            : hiitInfo.moves[hiitMoveIdx].name;
+
+          hiitContainer.innerHTML = `
+            <div class="hiit-card${hiitDone ? ' done' : ''}">
+              <div class="ex-header">
+                <div class="ex-left">
+                  <button type="button" class="master-check${hiitDone ? ' checked' : ''}" data-hiit-action="toggle-all" aria-label="Mark HIIT session complete">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </button>
+                  <div>
+                    <div class="ex-title-row">
+                      <span class="ex-name">${hiitInfo.title}</span>
+                      <span class="pill pill-amber">${hiitInfo.badge}</span>
+                      <span class="ex-target">${hiitInfo.workSec}s Work / ${hiitInfo.restSec}s Rest &bull; Est. ${hiitInfo.estBurn}</span>
+                    </div>
+                    <div class="ex-meta">High-output fat-burning circuit (${hiitInfo.rounds * 5} min). Complete alongside your daily 7-Day Challenge below.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hiit-timer-panel">
+                <div>
+                  <span class="hiit-phase-badge ${phaseClass}" id="hiitPhaseBadge">${phaseLabel}</span>
+                  <div class="hiit-clock" id="hiitClockDisplay">${formatClock(hiitRemaining)}</div>
+                  <div style="font-size:0.88rem;font-weight:700;" id="hiitCurrentMoveLabel">${currentMoveName}</div>
+                </div>
+                <div class="plank-timer-actions">
+                  <button type="button" class="btn btn-primary" data-hiit-action="timer-toggle" id="hiitTimerToggleBtn">${hiitRunning ? 'Pause HIIT' : (hiitPhase === 'ready' || hiitPhase === 'done' ? 'Start Guided HIIT' : 'Resume HIIT')}</button>
+                  <button type="button" class="btn btn-sm" data-hiit-action="timer-skip">Skip Step</button>
+                  <button type="button" class="btn btn-sm" data-hiit-action="timer-reset">Reset</button>
+                </div>
+              </div>
+
+              <div class="hiit-moves-grid">${movesHtml}</div>
+              <div class="sets-row" style="padding-left:0;margin-top:14px;">${roundsHtml}</div>
+            </div>
+          `;
+        } else {
+          hiitContainer.innerHTML = `
+            <div class="hiit-card recovery${hiitDone ? ' done' : ''}">
+              <div class="ex-header">
+                <div class="ex-left">
+                  <button type="button" class="master-check${hiitDone ? ' checked' : ''}" data-hiit-action="toggle-all" aria-label="Mark recovery walk complete">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </button>
+                  <div>
+                    <div class="ex-title-row">
+                      <span class="ex-name">${hiitInfo.title}</span>
+                      <span class="pill pill-blue">${hiitInfo.badge}</span>
+                      <span class="ex-target">Est. ${hiitInfo.estBurn}</span>
+                    </div>
+                    <div class="ex-meta" style="margin-top:6px;">${hiitInfo.summary}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Render Daily Fat-Burn Habits
+        const habitsGrid = document.getElementById('habitsGrid');
+        const habitsDoneCount = FAT_BURN_HABITS.filter(h => entry.habits[h.id]).length;
+        document.getElementById('habitsCountPill').textContent = `${habitsDoneCount} / ${FAT_BURN_HABITS.length} habits`;
+        habitsGrid.innerHTML = FAT_BURN_HABITS.map(h => {
+          const checked = entry.habits[h.id];
+          return `<button type="button" class="habit-btn${checked ? ' checked' : ''}" data-habit-id="${h.id}">
+            <span class="habit-check">${checked ? '&#10003;' : ''}</span>
+            <span class="habit-text"><strong>${h.title}</strong><span>${h.sub}</span></span>
+          </button>`;
+        }).join('');
+
+        const listEl = document.getElementById('exerciseList');
+        listEl.innerHTML = '';
+
+        EXERCISE_META.forEach(ex => {
+          const exPlan = day.plan.exercises[ex.id];
+          const setsState = entry.sets[ex.id];
+          const allDone = setsState.every(Boolean);
+          const doneSets = setsState.filter(Boolean).length;
+          const isGuideOpen = openGuideId === ex.id;
+
+          const targetStr = ex.unit === 'sec'
+            ? `${formatDuration(exPlan.total)} Plank`
+            : `${exPlan.total} ${ex.name}`;
+
+          const setsSummary = ex.unit === 'sec'
+            ? (exPlan.sets.length === 1
+                ? `1 set × ${formatDuration(exPlan.sets[0])}`
+                : `${exPlan.sets.length} sets (${exPlan.sets.map(s => formatDuration(s)).join(' + ')}) or 1 straight hold`)
+            : `${exPlan.sets.length} sets (${exPlan.sets.join(' + ')} reps)`;
+
+          const card = document.createElement('article');
+          card.className = `ex-card${allDone ? ' done' : ''}`;
+
+          const setsHtml = exPlan.sets.map((val, sIdx) => {
+            const checked = setsState[sIdx];
+            const lbl = ex.unit === 'sec' ? `Set ${sIdx + 1}: ${formatDuration(val)}` : `Set ${sIdx + 1}: ${val} reps`;
+            return `<button type="button" class="set-pill${checked ? ' checked' : ''}" data-action="toggle-set" data-ex="${ex.id}" data-set="${sIdx}">
+              <span class="set-tick">${checked ? '&#10003;' : ''}</span>
+              <span>${lbl}</span>
+            </button>`;
+          }).join('');
+
+          const plankHtml = ex.id === 'plank' ? `
+            <div class="plank-timer-box">
+              <div>
+                <div style="font-size:0.74rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Built-In Plank Countdown</div>
+                <div class="plank-time-display" id="plankTimerDisplay">${formatClock(plankRemaining)}</div>
+              </div>
+              <div class="plank-timer-actions">
+                <button type="button" class="btn btn-sm btn-primary" data-action="plank-toggle" id="plankToggleBtn">${plankRunning ? 'Pause' : 'Start Timer'}</button>
+                <button type="button" class="btn btn-sm" data-action="plank-reset">Reset (${formatDuration(exPlan.total)})</button>
+                ${exPlan.sets.length > 1 ? `<button type="button" class="btn btn-sm" data-action="plank-half">1 Set (${formatDuration(exPlan.sets[0])})</button>` : ''}
+              </div>
+            </div>
+          ` : '';
+
+          const stepsHtml = ex.steps.map((st, idx) =>
+            `<li><span class="step-num">${idx + 1}</span><span>${st}</span></li>`
+          ).join('');
+
+          card.innerHTML = `
+            <div class="ex-header">
+              <div class="ex-left">
+                <button type="button" class="master-check${allDone ? ' checked' : ''}" data-action="toggle-ex" data-ex="${ex.id}" aria-label="Mark ${ex.name} complete">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <div>
+                  <div class="ex-title-row">
+                    <span class="ex-name">${ex.name}</span>
+                    <span class="ex-target">${targetStr}</span>
+                    <span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">${doneSets}/${exPlan.sets.length} sets</span>
+                  </div>
+                  <div class="ex-meta">${ex.muscles} &bull; Recommended: <strong>${setsSummary}</strong></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm" data-action="toggle-guide" data-ex="${ex.id}">
+                ${isGuideOpen ? 'Hide Guide' : 'How to Do'}
+              </button>
+            </div>
+
+            <div class="sets-row">${setsHtml}</div>
+            ${plankHtml}
+
+            <div class="howto-drawer${isGuideOpen ? ' open' : ''}">
+              <div class="svg-diagram-box">${ex.svg}</div>
+              <div>
+                <ul class="howto-steps">${stepsHtml}</ul>
+                <div class="howto-tips">
+                  <div class="tip-box"><strong style="color:var(--blue);">Breathing</strong>${ex.breathing}</div>
+                  <div class="tip-box"><strong style="color:var(--amber);">Form Cue</strong>${ex.mistake}</div>
+                </div>
+              </div>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+
+        const notesEl = document.getElementById('dailyNotesInput');
+        notesEl.value = entry.note || '';
+      }
+
+      // Render 49-Day Calendar View
+      function renderCalendarView() {
+        const container = document.getElementById('calendarWeeksContainer');
+        container.innerHTML = '';
+
+        for (let w = 1; w <= 7; w++) {
+          const weekDays = ALL_DATES.filter(d => d.week === w);
+          const completedInWeek = weekDays.filter(d => getDayCompletionCount(d.iso, d.dow) === 5).length;
+          const block = document.createElement('div');
+          block.className = 'week-block';
+
+          const tilesHtml = weekDays.map(d => {
+            const count = getDayCompletionCount(d.iso, d.dow);
+            const pct = (count / 5) * 100;
+            const cls = count === 5 ? ' complete' : (count > 0 ? ' partial' : '');
+            const sel = d.index - 1 === currentIdx ? ' selected' : '';
+            return `
+              <button type="button" class="day-tile${cls}${sel}" data-jump-idx="${d.index - 1}">
+                <div class="day-tile-top">
+                  <span>${d.plan.dayName.slice(0, 3)}</span>
+                  <span>Day ${d.index}</span>
+                </div>
+                <div class="day-tile-date">${d.shortDate}</div>
+                <div class="day-tile-progress">${count === 5 ? '&#10003; Complete' : `${count}/5 exercises`}</div>
+                <div class="day-bar"><div class="day-bar-fill" style="width:${pct}%"></div></div>
+              </button>
+            `;
+          }).join('');
+
+          block.innerHTML = `
+            <div class="week-block-head">
+              <span>Week ${w} &mdash; ${weekDays[0].shortDate} to ${weekDays[weekDays.length - 1].shortDate}</span>
+              <span class="pill ${completedInWeek === 7 ? 'pill-green' : 'pill-neutral'}">${completedInWeek} / 7 days done</span>
+            </div>
+            <div class="week-grid">${tilesHtml}</div>
+          `;
+          container.appendChild(block);
+        }
+      }
+
+      // Render Full How-To Guide Tab
+      function renderGuideView() {
+        const hiitGrid = document.getElementById('hiitGuideGrid');
+        if (hiitGrid && hiitGrid.children.length === 0) {
+          HIIT_GUIDE_META.forEach(m => {
+            const c = document.createElement('article');
+            c.className = 'guide-card';
+            c.innerHTML = `
+              <div>
+                <h3>${m.name}</h3>
+                <div style="font-size:0.78rem;color:var(--rose);font-weight:700;margin-top:2px;">${m.target}</div>
+              </div>
+              <p style="font-size:0.84rem;color:var(--text);">${m.how}</p>
+              <div class="tip-box"><strong style="color:var(--accent);">Form &amp; Scaling Cue</strong>${m.scale}</div>
+            `;
+            hiitGrid.appendChild(c);
+          });
+        }
+        const grid = document.getElementById('fullGuideGrid');
+        if (grid.children.length > 0) return; // static content
+
+        EXERCISE_META.forEach(ex => {
+          const card = document.createElement('article');
+          card.className = 'guide-card';
+          const stepsHtml = ex.steps.map((s, i) =>
+            `<li><span class="step-num">${i + 1}</span><span>${s}</span></li>`
+          ).join('');
+
+          card.innerHTML = `
+            <div class="guide-card-top">
+              <div class="svg-diagram-box" style="flex-shrink:0;">${ex.svg}</div>
+              <div>
+                <h3>${ex.name}</h3>
+                <div style="font-size:0.8rem;color:var(--accent);font-weight:700;margin-top:2px;">${ex.muscles}</div>
+              </div>
+            </div>
+            <ul class="howto-steps">${stepsHtml}</ul>
+            <div class="tip-box"><strong style="color:var(--blue);">Breathing Rhythm</strong>${ex.breathing}</div>
+            <div class="tip-box"><strong style="color:var(--amber);">Common Mistake</strong>${ex.mistake}</div>
+            <div class="tip-box"><strong style="color:var(--accent);">Scaling &amp; Modification</strong>${ex.modification}</div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      // Render Progress & Weekly Plan Tab
+      function renderProgressView() {
+        let completedDays = 0;
+        let completedExercises = 0;
+        const totalsDone = { pushups: 0, situps: 0, plank: 0, squats: 0, dips: 0 };
+        const totalsGoal = { pushups: 0, situps: 0, plank: 0, squats: 0, dips: 0 };
+
+        ALL_DATES.forEach(d => {
+          const dayCount = getDayCompletionCount(d.iso, d.dow);
+          if (dayCount === 5) completedDays++;
+          completedExercises += dayCount;
+          const entry = state.logs[d.iso];
+
+          EXERCISE_META.forEach(ex => {
+            const exPlan = d.plan.exercises[ex.id];
+            totalsGoal[ex.id] += exPlan.total;
+            if (entry && entry.sets && Array.isArray(entry.sets[ex.id])) {
+              entry.sets[ex.id].forEach((checked, idx) => {
+                if (checked && exPlan.sets[idx]) {
+                  totalsDone[ex.id] += exPlan.sets[idx];
+                }
+              });
+            }
+          });
+        });
+
+        const streaks = computeStreaks();
+        const overallPct = Math.round((completedExercises / (ALL_DATES.length * 5)) * 100);
+        let hiitDoneTotal = 0;
+        let hiitGoalTotal = 0;
+        ALL_DATES.forEach(d => {
+          if (HIIT_SCHEDULE[d.dow].isHiit) {
+            hiitGoalTotal++;
+            if (isHiitComplete(d.iso, d.dow)) hiitDoneTotal++;
+          }
+        });
+
+        document.getElementById('kpiGrid').innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">HIIT Sessions Done</div>
+            <div class="kpi-val" style="color:var(--rose);">${hiitDoneTotal} / ${hiitGoalTotal}</div>
+            <div class="kpi-sub">5 intense fat-burn days / week</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Days Completed</div>
+            <div class="kpi-val" style="color:var(--accent);">${completedDays} / ${ALL_DATES.length}</div>
+            <div class="kpi-sub">${ALL_DATES.length - completedDays} days remaining to Feb 15</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Overall Completion</div>
+            <div class="kpi-val">${overallPct}%</div>
+            <div class="kpi-sub">${completedExercises} of ${ALL_DATES.length * 5} exercises ticked</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Current Streak</div>
+            <div class="kpi-val" style="color:var(--amber);">${streaks.current} Days</div>
+            <div class="kpi-sub">Best streak: ${streaks.best} days</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Plank Held</div>
+            <div class="kpi-val" style="color:var(--blue);">${formatDuration(totalsDone.plank)}</div>
+            <div class="kpi-sub">Goal across 49 days: ${formatDuration(totalsGoal.plank)}</div>
+          </div>
+        `;
+
+        // Pure inline SVG 7-Week Bar Chart
+        const weekPcts = [];
+        for (let w = 1; w <= 7; w++) {
+          const wDays = ALL_DATES.filter(d => d.week === w);
+          let wExDone = 0;
+          wDays.forEach(d => { wExDone += getDayCompletionCount(d.iso, d.dow); });
+          weekPcts.push(Math.round((wExDone / (wDays.length * 5)) * 100));
+        }
+
+        const svgW = 460;
+        const svgH = 190;
+        const barW = 38;
+        const gap = 22;
+        const startX = 34;
+        const baseY = 152;
+        const maxBarH = 115;
+
+        const barsSvg = weekPcts.map((p, i) => {
+          const x = startX + i * (barW + gap);
+          const h = Math.max(4, Math.round((p / 100) * maxBarH));
+          const y = baseY - h;
+          const fill = p === 100 ? '#10b981' : (p > 0 ? '#38bdf8' : 'rgba(148,163,184,0.22)');
+          return `
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${fill}"></rect>
+            <text x="${x + barW / 2}" y="${y - 7}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${p}%</text>
+            <text x="${x + barW / 2}" y="${baseY + 18}" text-anchor="middle" font-size="11" font-weight="600" fill="#94a3b8">Wk ${i + 1}</text>
+          `;
+        }).join('');
+
+        document.getElementById('weeklyChartContainer').innerHTML = `
+          <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" style="max-height:210px;display:block;">
+            <line x1="20" y1="${baseY}" x2="${svgW - 14}" y2="${baseY}" stroke="rgba(148,163,184,0.25)" stroke-width="1"></line>
+            ${barsSvg}
+          </svg>
+        `;
+
+        // Volume Breakdown Bars
+        const volHtml = EXERCISE_META.map(ex => {
+          const done = totalsDone[ex.id];
+          const goal = totalsGoal[ex.id];
+          const p = goal > 0 ? Math.round((done / goal) * 100) : 0;
+          const labelVal = ex.unit === 'sec'
+            ? `${formatDuration(done)} / ${formatDuration(goal)}`
+            : `${done.toLocaleString()} / ${goal.toLocaleString()} reps`;
+          return `
+            <div style="margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:4px;">
+                <strong>${ex.name}</strong>
+                <span style="color:var(--text-muted);">${labelVal} (${p}%)</span>
+              </div>
+              <div class="day-bar" style="height:8px;">
+                <div class="day-bar-fill" style="width:${p}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('volumeBreakdownContainer').innerHTML = volHtml;
+
+        // Weekly Blueprint Grid (Mon -> Sun)
+        const order = [1, 2, 3, 4, 5, 6, 0];
+        document.getElementById('weeklyBlueprintGrid').innerHTML = order.map(dow => {
+          const p = WEEKLY_PLAN[dow];
+          return `
+            <div class="bp-day">
+              <h4><span>${p.dayName}</span><span style="font-size:0.72rem;color:var(--accent);font-weight:700;">${p.focus}</span></h4>
+              <ul class="bp-list">
+                <li><span>Push-Ups</span><strong>${p.exercises.pushups.total}</strong></li>
+                <li><span>Sit-Ups</span><strong>${p.exercises.situps.total}</strong></li>
+                <li><span>Plank</span><strong>${formatDuration(p.exercises.plank.total)}</strong></li>
+                <li><span>Squats</span><strong>${p.exercises.squats.total}</strong></li>
+                <li><span>Dips</span><strong>${p.exercises.dips.total}</strong></li>
+              </ul>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Switch Tabs
+      function switchTab(tabName) {
+        document.querySelectorAll('.nav-tab, .bottom-nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll('.view-section').forEach(sec => {
+          sec.classList.toggle('active', sec.id === `view-${tabName}`);
+        });
+        if (tabName === 'calendar') renderCalendarView();
+        if (tabName === 'guide') renderGuideView();
+        if (tabName === 'progress') renderProgressView();
+      }
+
+      function selectDay(idx) {
+        currentIdx = Math.max(0, Math.min(ALL_DATES.length - 1, idx));
+        openGuideId = null;
+        resetPlankForDay(ALL_DATES[currentIdx]);
+        resetHiitTimerForDay(ALL_DATES[currentIdx]);
+        renderTodayView();
+      }
+
+      // HIIT Timer Step Progression
+      function advanceHiitStep() {
+        const day = ALL_DATES[currentIdx];
+        const info = HIIT_SCHEDULE[day.dow];
+        const entry = getDayLog(day.iso, day.dow);
+        if (!info.isHiit) return;
+
+        playChime();
+        if (hiitPhase === 'work') {
+          const isLastMove = hiitMoveIdx === info.moves.length - 1;
+          const isLastRound = hiitRoundIdx === info.rounds - 1;
+          if (isLastMove) {
+            entry.hiitRounds[hiitRoundIdx] = true;
+            saveState();
+          }
+          if (isLastMove && isLastRound) {
+            stopHiitTimer();
+            hiitPhase = 'done';
+            hiitRemaining = 0;
+            renderTodayView();
+            showToast('HIIT Fat-Burn Session 100% Complete!');
+            return;
+          }
+          hiitPhase = 'rest';
+          hiitRemaining = info.restSec;
+        } else if (hiitPhase === 'rest') {
+          if (hiitMoveIdx === info.moves.length - 1) {
+            hiitMoveIdx = 0;
+            hiitRoundIdx++;
+          } else {
+            hiitMoveIdx++;
+          }
+          hiitPhase = 'work';
+          hiitRemaining = info.workSec;
+        }
+        renderTodayView();
+      }
+
+      document.getElementById('hiitSectionContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-hiit-action]');
+        if (!btn) return;
+        const action = btn.dataset.hiitAction;
+        const day = ALL_DATES[currentIdx];
+        const info = HIIT_SCHEDULE[day.dow];
+        const entry = getDayLog(day.iso, day.dow);
+
+        if (action === 'toggle-all') {
+          const allDone = entry.hiitRounds.every(Boolean);
+          entry.hiitRounds = entry.hiitRounds.map(() => !allDone);
+          saveState();
+          renderTodayView();
+          if (!allDone) {
+            playChime();
+            showToast(info.isHiit ? 'HIIT Fat-Burn Session ticked complete!' : 'Active Recovery Walk completed!');
+          }
+        } else if (action === 'toggle-round') {
+          const rIdx = Number(btn.dataset.round);
+          entry.hiitRounds[rIdx] = !entry.hiitRounds[rIdx];
+          saveState();
+          renderTodayView();
+          if (entry.hiitRounds.every(Boolean)) {
+            playChime();
+            showToast('All HIIT rounds completed!');
+          }
+        } else if (action === 'timer-toggle') {
+          if (!info.isHiit) return;
+          if (hiitRunning) {
+            stopHiitTimer();
+            renderTodayView();
+          } else {
+            if (hiitPhase === 'ready' || hiitPhase === 'done') {
+              hiitRoundIdx = 0;
+              hiitMoveIdx = 0;
+              hiitPhase = 'work';
+              hiitRemaining = info.workSec;
+            }
+            hiitRunning = true;
+            renderTodayView();
+            hiitInterval = setInterval(() => {
+              hiitRemaining--;
+              const clk = document.getElementById('hiitClockDisplay');
+              if (clk) clk.textContent = formatClock(Math.max(0, hiitRemaining));
+              if (hiitRemaining <= 0) {
+                advanceHiitStep();
+              }
+            }, 1000);
+          }
+        } else if (action === 'timer-skip') {
+          if (!info.isHiit) return;
+          if (hiitPhase === 'ready') {
+            hiitPhase = 'work';
+            hiitRemaining = info.workSec;
+            renderTodayView();
+          } else if (hiitPhase !== 'done') {
+            advanceHiitStep();
+          }
+        } else if (action === 'timer-reset') {
+          resetHiitTimerForDay(day);
+          renderTodayView();
+        }
+      });
+
+      // Daily Fat-Burn Habits Click
+      document.getElementById('habitsGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-habit-id]');
+        if (!btn) return;
+        const hId = btn.dataset.habitId;
+        const day = ALL_DATES[currentIdx];
+        const entry = getDayLog(day.iso, day.dow);
+        entry.habits[hId] = !entry.habits[hId];
+        saveState();
+        renderTodayView();
+      });
+
+      // Event Delegation for Exercise List
+      document.getElementById('exerciseList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const day = ALL_DATES[currentIdx];
+        const entry = getDayLog(day.iso, day.dow);
+
+        if (action === 'toggle-ex') {
+          const exId = btn.dataset.ex;
+          const allChecked = entry.sets[exId].every(Boolean);
+          entry.sets[exId] = entry.sets[exId].map(() => !allChecked);
+          saveState();
+          renderTodayView();
+          if (!allChecked && getDayCompletionCount(day.iso, day.dow) === 5) {
+            playChime();
+            showToast(`Awesome! Day ${day.index} (${day.shortDate}) 100% Complete!`);
+          }
+        } else if (action === 'toggle-set') {
+          const exId = btn.dataset.ex;
+          const setIdx = Number(btn.dataset.set);
+          entry.sets[exId][setIdx] = !entry.sets[exId][setIdx];
+          saveState();
+          renderTodayView();
+          if (entry.sets[exId][setIdx] && getDayCompletionCount(day.iso, day.dow) === 5) {
+            playChime();
+            showToast(`Day ${day.index} workout complete!`);
+          }
+        } else if (action === 'toggle-guide') {
+          const exId = btn.dataset.ex;
+          openGuideId = openGuideId === exId ? null : exId;
+          renderTodayView();
+        } else if (action === 'plank-toggle') {
+          if (plankRunning) {
+            stopPlankTimer();
+            const toggleBtn = document.getElementById('plankToggleBtn');
+            if (toggleBtn) toggleBtn.textContent = 'Resume';
+          } else {
+            if (plankRemaining <= 0) plankRemaining = plankTargetSec;
+            plankRunning = true;
+            const toggleBtn = document.getElementById('plankToggleBtn');
+            if (toggleBtn) toggleBtn.textContent = 'Pause';
+            plankInterval = setInterval(() => {
+              plankRemaining--;
+              const disp = document.getElementById('plankTimerDisplay');
+              if (disp) disp.textContent = formatClock(Math.max(0, plankRemaining));
+              if (plankRemaining <= 0) {
+                stopPlankTimer();
+                playChime();
+                // Auto-check next unchecked plank set (or all if full target)
+                const sets = entry.sets.plank;
+                if (plankTargetSec >= day.plan.exercises.plank.total) {
+                  entry.sets.plank = sets.map(() => true);
+                } else {
+                  const firstUnchecked = sets.findIndex(v => !v);
+                  if (firstUnchecked !== -1) sets[firstUnchecked] = true;
+                }
+                saveState();
+                renderTodayView();
+                showToast('Plank timer complete! Set ticked off.');
+              }
+            }, 1000);
+          }
+        } else if (action === 'plank-reset') {
+          stopPlankTimer();
+          plankTargetSec = day.plan.exercises.plank.total;
+          plankRemaining = plankTargetSec;
+          renderTodayView();
+        } else if (action === 'plank-half') {
+          stopPlankTimer();
+          plankTargetSec = day.plan.exercises.plank.sets[0];
+          plankRemaining = plankTargetSec;
+          renderTodayView();
+        }
+      });
+
+      // Calendar Day Click
+      document.getElementById('calendarWeeksContainer').addEventListener('click', (e) => {
+        const tile = e.target.closest('[data-jump-idx]');
+        if (!tile) return;
+        selectDay(Number(tile.dataset.jumpIdx));
+        switchTab('today');
+      });
+
+      // Navigation Tabs (Desktop + Mobile Bottom Bar)
+      document.querySelectorAll('.nav-tab, .bottom-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // PWA Install Prompt & Modal
+      let deferredInstallPrompt = null;
+      const installModal = document.getElementById('installModal');
+      const nativeInstallRow = document.getElementById('nativeInstallRow');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        nativeInstallRow.style.display = 'block';
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        nativeInstallRow.style.display = 'none';
+        installModal.classList.remove('open');
+        showToast('49-Day Fit installed as an app!');
+      });
+
+      document.getElementById('installAppBtn').addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          try {
+            const res = await deferredInstallPrompt.userChoice;
+            if (res && res.outcome === 'accepted') {
+              showToast('Installing app...');
+            }
+          } catch (err) {
+            installModal.classList.add('open');
+          }
+          deferredInstallPrompt = null;
+          nativeInstallRow.style.display = 'none';
+        } else {
+          installModal.classList.add('open');
+        }
+      });
+
+      document.getElementById('triggerNativeInstallBtn').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt = null;
+        nativeInstallRow.style.display = 'none';
+        installModal.classList.remove('open');
+      });
+
+      document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
+        installModal.classList.remove('open');
+      });
+
+      installModal.addEventListener('click', (e) => {
+        if (e.target === installModal) installModal.classList.remove('open');
+      });
+
+      // Prev / Next / Today / Mark All
+      document.getElementById('prevDayBtn').addEventListener('click', () => selectDay(currentIdx - 1));
+      document.getElementById('nextDayBtn').addEventListener('click', () => selectDay(currentIdx + 1));
+      document.getElementById('jumpTodayBtn').addEventListener('click', () => {
+        const todayStr = getLocalTodayStr();
+        const found = ALL_DATES.findIndex(d => d.iso === todayStr);
+        selectDay(found !== -1 ? found : 0);
+        showToast(found !== -1 ? 'Jumped to Today' : 'Jumped to Day 1 (Dec 29)');
+      });
+
+      document.getElementById('markAllDoneBtn').addEventListener('click', () => {
+        const day = ALL_DATES[currentIdx];
+        const entry = getDayLog(day.iso, day.dow);
+        const alreadyAll = getDayCompletionCount(day.iso, day.dow) === 5;
+        EXERCISE_META.forEach(ex => {
+          entry.sets[ex.id] = entry.sets[ex.id].map(() => !alreadyAll);
+        });
+        saveState();
+        renderTodayView();
+        if (!alreadyAll) {
+          playChime();
+          showToast(`Day ${day.index} marked 100% complete!`);
+        } else {
+          showToast(`Cleared ticks for Day ${day.index}`);
+        }
+      });
+
+      // Daily Notes Input
+      document.getElementById('dailyNotesInput').addEventListener('input', (e) => {
+        const day = ALL_DATES[currentIdx];
+        const entry = getDayLog(day.iso, day.dow);
+        entry.note = e.target.value;
+        saveState();
+        document.getElementById('notesSavedStatus').textContent = 'Saved just now';
+      });
+
+      // Rest Timer Controls
+      function updateRestDisplay() {
+        document.getElementById('restDisplay').textContent = formatClock(Math.max(0, restRemaining));
+        document.getElementById('restToggleBtn').textContent = restRunning ? 'Pause' : 'Start';
+      }
+
+      function stopRestTimer() {
+        if (restInterval) {
+          clearInterval(restInterval);
+          restInterval = null;
+        }
+        restRunning = false;
+        updateRestDisplay();
+      }
+
+      document.querySelectorAll('[data-rest]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopRestTimer();
+          restDefault = Number(btn.dataset.rest);
+          restRemaining = restDefault;
+          updateRestDisplay();
+        });
+      });
+
+      document.getElementById('restToggleBtn').addEventListener('click', () => {
+        if (restRunning) {
+          stopRestTimer();
+        } else {
+          if (restRemaining <= 0) restRemaining = restDefault;
+          restRunning = true;
+          updateRestDisplay();
+          restInterval = setInterval(() => {
+            restRemaining--;
+            updateRestDisplay();
+            if (restRemaining <= 0) {
+              stopRestTimer();
+              playChime();
+              showToast('Rest complete — ready for next set!');
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('restResetBtn').addEventListener('click', () => {
+        stopRestTimer();
+        restRemaining = restDefault;
+        updateRestDisplay();
+      });
+
+      // Sound Toggle
+      const soundBtn = document.getElementById('soundToggleBtn');
+      function applySoundUI() {
+        soundBtn.textContent = state.sound ? 'Sound: ON' : 'Sound: OFF';
+      }
+      soundBtn.addEventListener('click', () => {
+        state.sound = !state.sound;
+        saveState();
+        applySoundUI();
+      });
+
+      // Theme Toggle
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+      }
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      // Backup Modal
+      const modal = document.getElementById('backupModal');
+      const confirmResetBox = document.getElementById('confirmResetBox');
+
+      document.getElementById('backupBtn').addEventListener('click', () => {
+        confirmResetBox.style.display = 'none';
+        modal.classList.add('open');
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', () => {
+        modal.classList.remove('open');
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+
+      document.getElementById('exportDataBtn').addEventListener('click', () => {
+        const payload = JSON.stringify({ exportedAt: new Date().toISOString(), ...state }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `fitness-challenge-backup-${getLocalTodayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup downloaded!');
+      });
+
+      document.getElementById('importDataBtn').addEventListener('click', () => {
+        document.getElementById('importFileInput').click();
+      });
+
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (parsed && typeof parsed.logs === 'object') {
+              state.logs = parsed.logs;
+              if (parsed.theme === 'light' || parsed.theme === 'dark') state.theme = parsed.theme;
+              saveState();
+              applyTheme();
+              renderTodayView();
+              renderCalendarView();
+              renderProgressView();
+              modal.classList.remove('open');
+              showToast('Backup restored successfully!');
+            } else {
+              showToast('Invalid backup file format.');
+            }
+          } catch (err) {
+            showToast('Could not read backup JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('askResetBtn').addEventListener('click', () => {
+        confirmResetBox.style.display = 'block';
+      });
+
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        confirmResetBox.style.display = 'none';
+      });
+
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state.logs = {};
+        saveState();
+        confirmResetBox.style.display = 'none';
+        modal.classList.remove('open');
+        renderTodayView();
+        renderCalendarView();
+        renderProgressView();
+        showToast('All workout progress reset.');
+      });
+
+      // Register Offline Service Worker for Installable PWA
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Init
+      loadState();
+      applyTheme();
+      applySoundUI();
+      updateRestDisplay();
+
+      const todayIso = getLocalTodayStr();
+      const startIdx = ALL_DATES.findIndex(d => d.iso === todayIso);
+      selectDay(startIdx !== -1 ? startIdx : 0);
+    })();
+  </script>
+</body>
+</html>

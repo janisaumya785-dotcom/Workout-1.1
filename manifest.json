@@ -1,0 +1,25 @@
+{
+  "name": "49-Day Fat-Burn Pro",
+  "short_name": "Fat-Burn 49",
+  "description": "Private offline 5-Day HIIT + 7-Day Fitness Challenge app (Dec 29, 2026 \u2013 Feb 15, 2027).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0e17",
+  "theme_color": "#0a0e17",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
